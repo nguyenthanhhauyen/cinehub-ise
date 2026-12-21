@@ -100,7 +100,7 @@ Each team member runs the app against **their own Supabase project**; no databas
 
    Build-2 includes all 25 posters in Git; seeding does not need Storage keys or image downloads. Running it again creates no duplicates. The base 12-film demo is still available without `--build-2`.
 
-8. **Run the app** with `npm run dev:api` and `npm run dev:web`, and sign in as `admin@scrum84.example.test`, `customer-a@scrum84.example.test` or `distributor@scrum84.example.test` with `CINEHUB_DEMO_PASSWORD`. The other seeded accounts are listed in [database/seeds/README.md](database/seeds/README.md).
+8. **Run the app** with `npm run dev:api` and `npm run dev:web`, and sign in as `minhkhoa.nguyen@cinehub.vn`, `camgiang.tran2106@gmail.com` or `giabao.nguyen@anhsaofilm.vn` with `CINEHUB_DEMO_PASSWORD`. The other seeded accounts are listed in [database/seeds/README.md](database/seeds/README.md).
 
 To start again from an empty database, run `DROP SCHEMA public CASCADE; CREATE SCHEMA public; GRANT ALL ON SCHEMA public TO postgres, anon, authenticated, service_role;` in the SQL Editor, then repeat steps 3 and 7. Common errors and their fixes are in [docs/supabase-setup.md](docs/supabase-setup.md).
 

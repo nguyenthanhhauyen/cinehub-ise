@@ -8,9 +8,13 @@ import process from 'node:process';
 import { URL } from 'node:url';
 import bcrypt from 'bcrypt';
 import pg from 'pg';
+import { accounts, applyIdentities } from './presentation-identities.mjs';
 
 const { Client } = pg;
-const ADMIN_EMAIL = 'admin@scrum84.example.test';
+const legacyIdentities = process.argv.includes('--legacy-identities');
+const identityEmail = (email) =>
+  legacyIdentities ? email : accounts.find((a) => a.legacyEmail === email)?.email || email;
+const ADMIN_EMAIL = identityEmail('admin@scrum84.example.test');
 
 function setting(name) {
   return process.env[name]?.trim() || '';
@@ -61,7 +65,7 @@ async function main() {
       if (value !== undefined && value.length < 8)
         throw new Error('CINEHUB_DEMO_' + name + '_PASSWORD must have at least 8 characters.');
       const roleHash = value === undefined ? hash : await bcrypt.hash(value, 10);
-      for (const email of emails) passwords[email] = roleHash;
+      for (const email of emails) passwords[identityEmail(email)] = roleHash;
     }
   }
   // Check bundled assets before opening the transaction; seeding never downloads or uploads posters.
@@ -110,10 +114,37 @@ async function main() {
   try {
     await client.connect();
     await client.query('BEGIN');
+    await client.query('SELECT pg_advisory_xact_lock(84,67)');
+    if (legacyIdentities) {
+      const renamed = await client.query(
+        'SELECT 1 FROM users WHERE lower(email)=ANY($1::text[]) LIMIT 1',
+        [accounts.map((a) => a.email)],
+      );
+      if (renamed.rowCount)
+        throw new Error(
+          'Legacy mode refuses a database with current identities. Use a separate historical database.',
+        );
+    } else {
+      // Rename existing fixtures before running SQL so no duplicate owners are created.
+      await applyIdentities(client, { existingOnly: true });
+    }
+    const emailMap = legacyIdentities
+      ? {}
+      : Object.fromEntries(
+          accounts.filter((a) => a.legacyEmail).map((a) => [a.legacyEmail, a.email]),
+        );
+    await client.query("SELECT set_config('cinehub_demo.email_map', $1, true)", [
+      JSON.stringify(emailMap),
+    ]);
+    await client.query("SELECT set_config('cinehub_demo.name_map', $1, true)", [
+      JSON.stringify(
+        legacyIdentities ? {} : Object.fromEntries(accounts.map((a) => [a.email, a.name])),
+      ),
+    ]);
     if (adminOnly) {
       const { rowCount } = await client.query(
         `INSERT INTO users (role, full_name, email, password_hash, status)
-         VALUES ('ADMIN', 'Demo Administrator', $1, $2, 'ACTIVE')
+         VALUES ('ADMIN', 'Nguyễn Minh Khoa', $1, $2, 'ACTIVE')
          ON CONFLICT (lower(email)) DO NOTHING`,
         [ADMIN_EMAIL, hash],
       );
@@ -141,6 +172,7 @@ async function main() {
     ]);
     await client.query(sql);
     if (build2) await client.query(build2Sql);
+    if (!legacyIdentities) await applyIdentities(client, { existingOnly: !build2 });
     await client.query('COMMIT');
     console.log(
       build2

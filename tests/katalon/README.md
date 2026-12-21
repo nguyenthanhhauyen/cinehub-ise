@@ -7,13 +7,30 @@ resolved commit `c9af18f676216def880517230edc6ae239602d9f`. Test sources live on
 task branch based on current `main`; the application under test runs separately
 from an unchanged build-1 checkout. Do not move the release tag to add these tests.
 
+## Current demo identities (SCRUM-193)
+
+Select `default` or `presentation` for the renamed demo database. Set
+`CINEHUB_EXPECTED_AUT_COMMIT` to the **full SHA** of the clean application checkout
+actually serving both API and frontend, and set `autRoot`, `tester` and passwords
+locally. Missing SHA fails preflight; these profiles do not claim a release tag.
+The three emails are read from the profile, never from captured UI coordinates.
+Use the existing UC02 suite/scenarios below; the historical `UC02_Build1` suite
+name does not change the recorded application baseline. Record the SHA/profile
+with the report. A source/profile update is not an executed Katalon result.
+
+The `build-1` profile intentionally retains the old emails and immutable build-1
+guard for historical reproduction on a separate old seed database. Do not use it
+on the renamed demo DB. Existing evidence is historical and remains unchanged.
+
+Full account mapping and post-merge handoff: [demo accounts](../../docs/demo/README.md).
+
 ## Scenarios
 
-| Case | Inputs and assertions | PA4 trace |
-| --- | --- | --- |
+| Case       | Inputs and assertions                                                                                                                                                         | PA4 trace      |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
 | TC-UC02-01 | Valid Customer → `/`, Admin → `/admin`, Active Distributor → `/distributor`; authenticated `/auth/me` role matches; logout invalidates session. All three roles are required. | UC02 UI01–UI03 |
-| TC-UC02-02 | A known Customer's wrong password and a generated unknown email produce exactly the same Vietnamese generic error; session remains unauthenticated. | UC02 UI06–UI07 |
-| TC-UC02-03 | Both fields empty, email empty and password empty; required-field errors, login page retained and no authenticated session. | UC02 UI08–UI10 |
+| TC-UC02-02 | A known Customer's wrong password and a generated unknown email produce exactly the same Vietnamese generic error; session remains unauthenticated.                           | UC02 UI06–UI07 |
+| TC-UC02-03 | Both fields empty, email empty and password empty; required-field errors, login page retained and no authenticated session.                                                   | UC02 UI08–UI10 |
 
 Each case can run alone, in any order, or as `Test Suites/UC02_Build1`. Every
 variant opens its own browser and closes it in `finally`; the suite does not reuse
@@ -47,6 +64,7 @@ these three scenarios. Empty-field tests do not prove all backend input validati
    truncate shared Supabase data or reset other testers' passwords. The seed
    supplies account identifiers, not a universal password. `autRoot` must point
    to the application checkout actually serving the URL, not this test checkout.
+
 3. In two terminals at that **build-1** application root, start:
 
    ```powershell
@@ -61,26 +79,27 @@ these three scenarios. Empty-field tests do not prove all backend input validati
    proxies `/api` to the intended build-1 API. The script checks the checkout tag,
    HEAD and absence of tracked changes; this alone cannot prove the running
    process originated from that checkout. Record startup/baseline evidence.
+
 4. Open `tests/katalon/CineHub.prj` in Katalon Studio. Select the `build-1` profile.
    Set `baseUrl`, `autRoot`, `tester` and the three demo account pairs. Password
    globals are blank in Git. Configure their values in an ignored local profile in
    Studio, or launch Studio from a process with the variables below. Do not paste
    real credentials into committed profiles, console commands or screenshots.
 
-| Profile variable | Environment override | Default |
-| --- | --- | --- |
-| baseUrl | CINEHUB_BASE_URL | `http://localhost:5173` |
-| autRoot | CINEHUB_AUT_ROOT | Required build-1 application root |
-| tester | CINEHUB_TESTER | Required actual tester name |
-| customerEmail | CINEHUB_CUSTOMER_EMAIL | `customer-a@scrum84.example.test` |
-| customerPassword | CINEHUB_CUSTOMER_PASSWORD | Required; never commit |
-| adminEmail | CINEHUB_ADMIN_EMAIL | `admin@scrum84.example.test` |
-| adminPassword | CINEHUB_ADMIN_PASSWORD | Required; never commit |
-| distributorEmail | CINEHUB_DISTRIBUTOR_EMAIL | `distributor@scrum84.example.test` |
-| distributorPassword | CINEHUB_DISTRIBUTOR_PASSWORD | Required; never commit |
-| wrongPassword | CINEHUB_WRONG_PASSWORD | Deliberately invalid demo value, must differ from real Customer password |
-| genericMessage | CINEHUB_GENERIC_MESSAGE | `Email hoặc mật khẩu không đúng.` |
-| requiredMessage | CINEHUB_REQUIRED_MESSAGE | `Vui lòng nhập thông tin bắt buộc.` |
+| Profile variable    | Environment override         | Default                                                                  |
+| ------------------- | ---------------------------- | ------------------------------------------------------------------------ |
+| baseUrl             | CINEHUB_BASE_URL             | `http://localhost:5173`                                                  |
+| autRoot             | CINEHUB_AUT_ROOT             | Required application root (see profile/baseline rules above)             |
+| tester              | CINEHUB_TESTER               | Required actual tester name                                              |
+| customerEmail       | CINEHUB_CUSTOMER_EMAIL       | `camgiang.tran2106@gmail.com`                                            |
+| customerPassword    | CINEHUB_CUSTOMER_PASSWORD    | Required; never commit                                                   |
+| adminEmail          | CINEHUB_ADMIN_EMAIL          | `minhkhoa.nguyen@cinehub.vn`                                             |
+| adminPassword       | CINEHUB_ADMIN_PASSWORD       | Required; never commit                                                   |
+| distributorEmail    | CINEHUB_DISTRIBUTOR_EMAIL    | `giabao.nguyen@anhsaofilm.vn`                                            |
+| distributorPassword | CINEHUB_DISTRIBUTOR_PASSWORD | Required; never commit                                                   |
+| wrongPassword       | CINEHUB_WRONG_PASSWORD       | Deliberately invalid demo value, must differ from real Customer password |
+| genericMessage      | CINEHUB_GENERIC_MESSAGE      | `Email hoặc mật khẩu không đúng.`                                        |
+| requiredMessage     | CINEHUB_REQUIRED_MESSAGE     | `Vui lòng nhập thông tin bắt buộc.`                                      |
 
 Environment values override profile globals. Never populate default tracked
 password values. If using a local profile copy, name it `local*.glbl` (ignored by

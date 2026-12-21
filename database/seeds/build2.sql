@@ -1,3 +1,4 @@
+-- SCRUM-193: old login strings below are stable fixture keys resolved by pg_temp.demo_email.
 -- SCRUM-152 / CH-134. Appended to demo.sql by demo.mjs --build-2 in the SAME transaction.
 -- No schema changes, no reset of records that a tester has changed. Audit seedKey identifies
 -- fixtures independently of their mutable dates, notes, room or status.
@@ -36,9 +37,9 @@ BEGIN
     RAISE EXCEPTION 'Run build2.sql through demo.mjs --build-2';
   END IF;
   PERFORM pg_advisory_xact_lock(84, 67);
-  SELECT id INTO STRICT admin_key FROM users WHERE lower(email)='admin@scrum84.example.test';
-  SELECT id INTO STRICT distributor_key FROM users WHERE lower(email)='distributor@scrum84.example.test';
-  SELECT id INTO STRICT customer_key FROM users WHERE lower(email)='customer-a@scrum84.example.test';
+  SELECT id INTO STRICT admin_key FROM users WHERE lower(email)=pg_temp.demo_email('admin@scrum84.example.test');
+  SELECT id INTO STRICT distributor_key FROM users WHERE lower(email)=pg_temp.demo_email('distributor@scrum84.example.test');
+  SELECT id INTO STRICT customer_key FROM users WHERE lower(email)=pg_temp.demo_email('customer-a@scrum84.example.test');
   SELECT id,duration_min INTO STRICT movie_key,duration_minutes FROM movies
     WHERE distributor_id=distributor_key AND status='APPROVED' AND duration_min <= 165
     ORDER BY id LIMIT 1;
@@ -49,16 +50,16 @@ BEGIN
   -- Dist-A is the original distributor. Dist-B exercises ownership and sales filters;
   -- Dist-Empty deliberately owns no film/request. Compatibility logins are separate accounts.
   FOR spec IN SELECT * FROM (VALUES
-    ('distributor-b@scrum84.example.test','DISTRIBUTOR','Dist-B','ACTIVE','0000000152'),
-    ('distributor-empty@scrum84.example.test','DISTRIBUTOR','Dist-Empty','ACTIVE','0000000153'),
-    ('customer@cinehub.vn','CUSTOMER','Master Customer',NULL,NULL),
-    ('admin@cinehub.vn','ADMIN','Master Administrator',NULL,NULL),
-    ('distributor@cinehub.vn','DISTRIBUTOR','Master Active Distributor','ACTIVE','0000000154'),
-    ('pending_dist@cinehub.vn','DISTRIBUTOR','Master Pending Distributor','PENDING_APPROVAL','0000000155'),
-    ('rejected_dist@cinehub.vn','DISTRIBUTOR','Master Rejected Distributor','REJECTED','0000000156')
+    (pg_temp.demo_email('distributor-b@scrum84.example.test'),'DISTRIBUTOR','Dist-B','ACTIVE','0000000152'),
+    (pg_temp.demo_email('distributor-empty@scrum84.example.test'),'DISTRIBUTOR','Dist-Empty','ACTIVE','0000000153'),
+    (pg_temp.demo_email('customer@cinehub.vn'),'CUSTOMER','Master Customer',NULL,NULL),
+    (pg_temp.demo_email('admin@cinehub.vn'),'ADMIN','Master Administrator',NULL,NULL),
+    (pg_temp.demo_email('distributor@cinehub.vn'),'DISTRIBUTOR','Master Active Distributor','ACTIVE','0000000154'),
+    (pg_temp.demo_email('pending_dist@cinehub.vn'),'DISTRIBUTOR','Master Pending Distributor','PENDING_APPROVAL','0000000155'),
+    (pg_temp.demo_email('rejected_dist@cinehub.vn'),'DISTRIBUTOR','Master Rejected Distributor','REJECTED','0000000156')
   ) v(email,role,name,status,tax_code) LOOP
     INSERT INTO users(email,role,full_name,password_hash)
-      VALUES(spec.email,spec.role,spec.name,COALESCE(
+      VALUES(spec.email,spec.role,pg_temp.demo_name(spec.email,spec.name),COALESCE(
         current_setting('cinehub_demo.passwords')::jsonb->>spec.email,
         current_setting('cinehub_demo.passwords')::jsonb->>'*'))
       ON CONFLICT(lower(email)) DO NOTHING;
@@ -75,7 +76,7 @@ BEGIN
       FROM users WHERE lower(email)=spec.email ON CONFLICT(user_id) DO NOTHING;
     END IF;
   END LOOP;
-  SELECT id INTO STRICT distributor_b FROM users WHERE email='distributor-b@scrum84.example.test';
+  SELECT id INTO STRICT distributor_b FROM users WHERE email=pg_temp.demo_email('distributor-b@scrum84.example.test');
 
   -- Real, independently sourced films; workflow status/ownership are demo scenarios only.
   IF jsonb_array_length(films) <> 13 THEN

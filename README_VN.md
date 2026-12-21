@@ -100,7 +100,7 @@ Mỗi thành viên chạy app trên **project Supabase của riêng mình**, nh�
 
    Build-2 có sẵn 25 poster trong Git; không cần tải ảnh hoặc key Storage khi seed. Chạy lại không tạo trùng.
 
-8. **Chạy app** bằng `npm run dev:api` và `npm run dev:web`, rồi đăng nhập bằng `admin@scrum84.example.test`, `customer-a@scrum84.example.test` hoặc `distributor@scrum84.example.test` với mật khẩu `CINEHUB_DEMO_PASSWORD`. Các tài khoản seed khác có trong [database/seeds/README.md](database/seeds/README.md).
+8. **Chạy app** bằng `npm run dev:api` và `npm run dev:web`, rồi đăng nhập bằng `minhkhoa.nguyen@cinehub.vn`, `camgiang.tran2106@gmail.com` hoặc `giabao.nguyen@anhsaofilm.vn` với mật khẩu `CINEHUB_DEMO_PASSWORD`. Các tài khoản seed khác có trong [database/seeds/README.md](database/seeds/README.md).
 
 Muốn làm lại từ database trống: chạy `DROP SCHEMA public CASCADE; CREATE SCHEMA public; GRANT ALL ON SCHEMA public TO postgres, anon, authenticated, service_role;` trong SQL Editor, rồi làm lại bước 3 và bước 7. Các lỗi thường gặp và cách sửa có trong [docs/supabase-setup.md](docs/supabase-setup.md).
 

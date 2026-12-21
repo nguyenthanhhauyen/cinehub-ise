@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <GlobalVariableEntities>
-  <description>Build-1 demo account identifiers; supply passwords locally or through environment variables.</description>
+  <description>Historical build-1 only: retains original emails to reproduce c9af18f. Do not use with the renamed demo database.</description>
   <name>build-1</name>
   <tag>SCRUM-124</tag>
   <defaultProfile>false</defaultProfile>

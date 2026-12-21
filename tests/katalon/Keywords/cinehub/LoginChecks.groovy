@@ -52,10 +52,22 @@ class LoginChecks {
 
     static void preflight() {
         File root = new File(required('autRoot'))
-        WebUI.verifyEqual(git(root, 'rev-parse', 'build-1^{commit}'), BUILD1)
-        WebUI.verifyEqual(git(root, 'rev-parse', 'HEAD'), BUILD1)
+        String expected = System.getenv('CINEHUB_EXPECTED_AUT_COMMIT')?.trim()
+        if (!expected) {
+            try { expected = GlobalVariable."expectedAutCommit"?.toString()?.trim() }
+            catch (MissingPropertyException ignored) { /* Historical build-1 profile. */ }
+        }
+        if (!expected) {
+            // Only the explicit historical profile may fall back to the old tag.
+            WebUI.verifyEqual(RunConfiguration.getExecutionProfile(), 'build-1')
+            expected = BUILD1
+            WebUI.verifyEqual(git(root, 'rev-parse', 'build-1^{commit}'), BUILD1)
+        }
+        if (!(expected ==~ /[a-f0-9]{40}/))
+            KeywordUtil.markFailedAndStop('expectedAutCommit must be the full recorded AUT SHA.')
+        WebUI.verifyEqual(git(root, 'rev-parse', 'HEAD'), expected)
         WebUI.verifyEqual(git(root, 'status', '--porcelain', '--untracked-files=no'), '')
-        WebUI.comment('AUT checkout: build-1 / ' + BUILD1 + '; URL: ' + baseUrl())
+        WebUI.comment('AUT checkout SHA: ' + expected + '; URL: ' + baseUrl())
         WebUI.comment('Tester: ' + required('tester') + '; run time: ' + java.time.OffsetDateTime.now())
         WebUI.comment('Run the API and frontend from the verified AUT checkout; checkout validation alone cannot attest a remote server.')
     }

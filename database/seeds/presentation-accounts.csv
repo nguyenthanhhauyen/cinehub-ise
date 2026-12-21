@@ -1,0 +1,29 @@
+key,email,name,role,status,approvalStatus,company,purpose,legacyEmail
+customer-01,camgiang.tran2106@gmail.com,Trần Ngọc Cẩm Giang,CUSTOMER,ACTIVE,,,"Đặt vé, sở thích thể loại và đăng nhập Customer chính",customer-a@scrum84.example.test
+customer-02,hoanganhtu.le06@gmail.com,Lê Hoàng Anh Tú,CUSTOMER,ACTIVE,,,"Đặt vé, lịch sử và sở thích thể loại thứ hai",customer-b@scrum84.example.test
+customer-03,phuongthuy.pham1809@gmail.com,Phạm Thị Phương Thùy,CUSTOMER,ACTIVE,,,Lịch sử vé và giao dịch mẫu,customer-c@scrum84.example.test
+customer-04,nhatbaolong.vo09@gmail.com,Võ Nhật Bảo Long,CUSTOMER,ACTIVE,,,Lịch sử vé và giao dịch mẫu,customer-d@scrum84.example.test
+customer-05,thanhthu.huynh2408@gmail.com,Huỳnh Thanh Thư,CUSTOMER,ACTIVE,,,Lịch sử vé và giao dịch mẫu,customer-e@scrum84.example.test
+customer-06,ngocthanhnha.dang12@gmail.com,Đặng Ngọc Thanh Nhã,CUSTOMER,ACTIVE,,,Lịch sử vé và giao dịch mẫu,customer-f@scrum84.example.test
+customer-07,minhphuc.nguyen2703@gmail.com,Nguyễn Minh Phúc,CUSTOMER,ACTIVE,,,Tài khoản Customer đối chiếu bộ ca PA4,customer@cinehub.vn
+customer-08,giahan.ly1507@gmail.com,Lý Gia Hân,CUSTOMER,ACTIVE,,,Customer bổ sung cho demo và chạy nhiều bộ dữ liệu; chưa có lịch sử đặt vé từ seed,
+customer-09,duchuy.phan0211@gmail.com,Phan Đức Huy,CUSTOMER,ACTIVE,,,Customer bổ sung cho demo và chạy nhiều bộ dữ liệu; chưa có lịch sử đặt vé từ seed,
+customer-10,khanhlinh.do1905@gmail.com,Đỗ Khánh Linh,CUSTOMER,ACTIVE,,,Customer bổ sung cho demo và chạy nhiều bộ dữ liệu; chưa có lịch sử đặt vé từ seed,
+customer-11,haidang.bui0804@gmail.com,Bùi Hải Đăng,CUSTOMER,ACTIVE,,,Customer bổ sung cho demo và chạy nhiều bộ dữ liệu; chưa có lịch sử đặt vé từ seed,
+customer-12,ngocmai.ho2210@gmail.com,Hồ Ngọc Mai,CUSTOMER,ACTIVE,,,Customer bổ sung cho demo và chạy nhiều bộ dữ liệu; chưa có lịch sử đặt vé từ seed,
+customer-13,quangkhai.vu1602@gmail.com,Vũ Quang Khải,CUSTOMER,ACTIVE,,,Customer bổ sung cho demo và chạy nhiều bộ dữ liệu; chưa có lịch sử đặt vé từ seed,
+customer-14,baongoc.truong3008@gmail.com,Trương Bảo Ngọc,CUSTOMER,ACTIVE,,,Customer bổ sung cho demo và chạy nhiều bộ dữ liệu; chưa có lịch sử đặt vé từ seed,
+customer-15,tuankiet.duong1106@gmail.com,Dương Tuấn Kiệt,CUSTOMER,ACTIVE,,,Customer bổ sung cho demo và chạy nhiều bộ dữ liệu; chưa có lịch sử đặt vé từ seed,
+customer-16,thunguyet.mai2512@gmail.com,Mai Thu Nguyệt,CUSTOMER,ACTIVE,,,Customer bổ sung cho demo và chạy nhiều bộ dữ liệu; chưa có lịch sử đặt vé từ seed,
+distributor-01,giabao.nguyen@anhsaofilm.vn,Nguyễn Gia Bảo,DISTRIBUTOR,ACTIVE,ACTIVE,Ánh Sao Film,"Dist-A: sở hữu phim, yêu cầu suất chiếu và doanh số mẫu",distributor@scrum84.example.test
+distributor-02,minhquan.le@binhminhpictures.vn,Lê Minh Quân,DISTRIBUTOR,ACTIVE,PENDING_APPROVAL,Bình Minh Pictures,UC15: hồ sơ đang chờ duyệt,distributor-pending@scrum84.example.test
+distributor-03,hoainam.tran@nganhacinema.vn,Trần Hoài Nam,DISTRIBUTOR,ACTIVE,REJECTED,Ngân Hà Cinema,"UC02/UC15: hồ sơ bị từ chối, xem lý do từ chối",distributor-rejected@scrum84.example.test
+distributor-04,khanhduy.pham@daiduongfilm.vn,Phạm Khánh Duy,DISTRIBUTOR,ACTIVE,ACTIVE,Đại Dương Film,Dist-B: kiểm tra cô lập quyền sở hữu và doanh số,distributor-b@scrum84.example.test
+distributor-05,thanhtam.vo@thienhaentertainment.vn,Võ Thanh Tâm,DISTRIBUTOR,ACTIVE,ACTIVE,Thiên Hà Entertainment,Dist-Empty: nhà phân phối đã duyệt chưa có phim/doanh số,distributor-empty@scrum84.example.test
+distributor-06,phuonganh.dang@hungdongpictures.vn,Đặng Phương Anh,DISTRIBUTOR,ACTIVE,ACTIVE,Hừng Đông Pictures,Nhà phân phối đã duyệt đối chiếu bộ ca PA4,distributor@cinehub.vn
+distributor-07,nhatminh.ho@saovietmedia.vn,Hồ Nhật Minh,DISTRIBUTOR,ACTIVE,PENDING_APPROVAL,Sao Việt Media,Nhà phân phối chờ duyệt đối chiếu bộ ca PA4,pending_dist@cinehub.vn
+distributor-08,thaovy.bui@lamsonfilm.vn,Bùi Thảo Vy,DISTRIBUTOR,ACTIVE,REJECTED,Lam Sơn Film,Nhà phân phối bị từ chối đối chiếu bộ ca PA4,rejected_dist@cinehub.vn
+admin-01,minhkhoa.nguyen@cinehub.vn,Nguyễn Minh Khoa,ADMIN,ACTIVE,,,"Admin chính: duyệt hồ sơ, phim, lịch chiếu và báo cáo",admin@scrum84.example.test
+admin-02,quochung.tran@cinehub.vn,Trần Quốc Hưng,ADMIN,ACTIVE,,,Admin đối chiếu bộ ca PA4,admin@cinehub.vn
+admin-03,thuyduong.le@cinehub.vn,Lê Thùy Dương,ADMIN,ACTIVE,,,Admin bổ sung cho demo phân quyền,
+admin-04,ducthanh.pham@cinehub.vn,Phạm Đức Thành,ADMIN,ACTIVE,,,Admin bổ sung cho demo phân quyền,

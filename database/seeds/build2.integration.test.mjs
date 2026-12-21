@@ -1,3 +1,4 @@
+// Historical SCRUM-152 fixture coverage; SCRUM-193 current identities have separate integration coverage.
 import process from 'node:process';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -42,7 +43,7 @@ describe(
       }
     });
     const seed = (args = ['--build-2'], extra = {}) =>
-      execute(process.execPath, [seedPath, ...args], {
+      execute(process.execPath, [seedPath, ...args, '--legacy-identities'], {
         timeout: 30000,
         env: {
           ...process.env,

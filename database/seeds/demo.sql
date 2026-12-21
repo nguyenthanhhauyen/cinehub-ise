@@ -1,3 +1,12 @@
+-- Keep direct SQL consumers (historical integration fixtures) self-contained.
+-- The current runner supplies both maps; callers without maps retain their original fixtures.
+CREATE OR REPLACE FUNCTION pg_temp.demo_email(original text) RETURNS text LANGUAGE sql STABLE AS $fn$
+  SELECT COALESCE(NULLIF(current_setting('cinehub_demo.email_map', true), '')::jsonb ->> original, original)
+$fn$;
+CREATE OR REPLACE FUNCTION pg_temp.demo_name(email text, fallback text) RETURNS text LANGUAGE sql STABLE AS $fn$
+  SELECT COALESCE(NULLIF(current_setting('cinehub_demo.name_map', true), '')::jsonb ->> email, fallback)
+$fn$;
+-- SCRUM-193: old login strings below are stable fixture keys resolved by pg_temp.demo_email.
 -- SCRUM-84 / CH-67 demo data. Run with demo.mjs after applying the migrations.
 -- demo.mjs passes three settings: cinehub_demo.passwords (bcrypt hashes by login, '*' for all),
 -- cinehub_demo.films (movies-source.json) and cinehub_demo.posters (title -> poster URL).
@@ -56,23 +65,23 @@ BEGIN
   ) AS a(login, role, full_name, phone)
   LOOP
     INSERT INTO users (role, full_name, email, phone, password_hash, status)
-    VALUES (account.role, account.full_name, account.login || '@scrum84.example.test', account.phone,
+    VALUES (account.role, pg_temp.demo_name(pg_temp.demo_email(account.login || '@scrum84.example.test'), account.full_name), pg_temp.demo_email(account.login || '@scrum84.example.test'), account.phone,
             COALESCE(passwords ->> account.login, passwords ->> '*'), 'ACTIVE')
     ON CONFLICT (lower(email)) DO NOTHING;
 
     IF NOT EXISTS (SELECT 1 FROM users u
-       WHERE lower(u.email) = account.login || '@scrum84.example.test'
+       WHERE lower(u.email) = pg_temp.demo_email(account.login || '@scrum84.example.test')
          AND u.role = account.role AND u.status = 'ACTIVE') THEN
       RAISE EXCEPTION 'Existing demo account has a conflicting role or status: %', account.login;
     END IF;
     IF account.role = 'CUSTOMER' THEN
       customer_ids := customer_ids || (SELECT id FROM users
-        WHERE lower(email) = account.login || '@scrum84.example.test');
+        WHERE lower(email) = pg_temp.demo_email(account.login || '@scrum84.example.test'));
     END IF;
   END LOOP;
 
-  SELECT id INTO STRICT admin_id FROM users WHERE lower(email) = 'admin@scrum84.example.test';
-  SELECT id INTO STRICT demo_distributor_id FROM users WHERE lower(email) = 'distributor@scrum84.example.test';
+  SELECT id INTO STRICT admin_id FROM users WHERE lower(email) = pg_temp.demo_email('admin@scrum84.example.test');
+  SELECT id INTO STRICT demo_distributor_id FROM users WHERE lower(email) = pg_temp.demo_email('distributor@scrum84.example.test');
 
   -- One Active distributor (owns the films) and two for UC15: one waiting, one rejected.
   INSERT INTO distributor_profiles (user_id, company_name, representative_name, tax_code,
@@ -87,7 +96,7 @@ BEGIN
     ('distributor-rejected', 'Hoa Sen Pictures', 'Demo Distributor Rejected', '0000000086',
      'REJECTED', 'Mã số thuế không khớp với giấy phép kinh doanh đã gửi.')
   ) AS p(login, company, representative, tax_code, status, reason)
-  JOIN users u ON lower(u.email) = p.login || '@scrum84.example.test'
+  JOIN users u ON lower(u.email) = pg_temp.demo_email(p.login || '@scrum84.example.test')
   ON CONFLICT (user_id) DO NOTHING;
   IF NOT EXISTS (SELECT 1 FROM distributor_profiles
                  WHERE user_id = demo_distributor_id AND approval_status = 'ACTIVE') THEN
@@ -202,7 +211,7 @@ BEGIN
   SELECT u.id, g.id
   FROM (VALUES ('customer-a', 'Hành Động'), ('customer-a', 'Khoa Học Viễn Tưởng'),
                ('customer-b', 'Hoạt hình')) AS p(login, genre)
-  JOIN users u ON lower(u.email) = p.login || '@scrum84.example.test'
+  JOIN users u ON lower(u.email) = pg_temp.demo_email(p.login || '@scrum84.example.test')
   JOIN genres g ON g.name = p.genre
   ON CONFLICT DO NOTHING;
 

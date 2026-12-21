@@ -10,12 +10,12 @@ Use Node.js 24 and your **own non-production** PostgreSQL/Supabase database.
    do not apply both). Supabase setup: [../../docs/supabase-setup.md](../../docs/supabase-setup.md).
 3. Set `CINEHUB_ALLOW_DEMO_SEED=1` and choose `CINEHUB_DEMO_PASSWORD` (8+ characters).
    Set the optional role-specific password variables below before the first seed if needed.
-4. Run `npm run seed:build2`. This is the full **25-film / three-room** Build-2 seed.
+4. Run `npm run seed:build2`. It creates the current 28 demo identities in the same transaction. This is the full **25-film / three-room** Build-2 seed.
    Running `demo.mjs` without `--build-2` creates only the 12-film base demo.
 5. Start `npm run dev:api` and `npm run dev:web`, then visit `http://localhost:5173`.
 
-Customer: `customer-a@scrum84.example.test`; admin: `admin@scrum84.example.test`;
-distributor A: `distributor@scrum84.example.test`. Each uses the password **you set** in
+Customer: `camgiang.tran2106@gmail.com`; admin: `minhkhoa.nguyen@cinehub.vn`;
+distributor A: `giabao.nguyen@anhsaofilm.vn`. Each uses the password **you set** in
 `CINEHUB_DEMO_PASSWORD`, not a password copied from somebody else's local machine.
 Posters are included in Git under `frontend/public/seed-posters/`; no movie-site connection
 or Supabase Storage service key is needed to seed or display these 25 posters.
@@ -48,15 +48,17 @@ password of an account that already exists.
 
 ## Accounts
 
-All in the domain `@scrum84.example.test`:
+Current demo: **28 accounts (16 Customer, 8 Distributor, 4 Admin)**. Full names, emails,
+account status, distributor approval and purpose: [account handoff](../../docs/demo/README.md).
+The short identifiers below are stable historical fixture keys, not login emails:
 
-| Account                     | Role        | State                                               |
-| --------------------------- | ----------- | --------------------------------------------------- |
-| `admin`                     | ADMIN       | Created by `--admin-only` and by the full run       |
-| `customer-a` … `customer-f` | CUSTOMER    | Have bought tickets; a and b have genre preferences |
-| `distributor`               | DISTRIBUTOR | ACTIVE, owns the base source films (Dist-A)         |
-| `distributor-pending`       | DISTRIBUTOR | PENDING_APPROVAL (to test UC15 approve)             |
-| `distributor-rejected`      | DISTRIBUTOR | REJECTED with a reason                              |
+| Account                       | Role        | State                                               |
+| ----------------------------- | ----------- | --------------------------------------------------- |
+| `admin-01`                    | ADMIN       | Created by `--admin-only` and by the full run       |
+| `customer-01` … `customer-06` | CUSTOMER    | Have bought tickets; a and b have genre preferences |
+| `distributor`                 | DISTRIBUTOR | ACTIVE, owns the base source films (Dist-A)         |
+| `distributor-pending`         | DISTRIBUTOR | PENDING_APPROVAL (to test UC15 approve)             |
+| `distributor-rejected`        | DISTRIBUTOR | REJECTED with a reason                              |
 
 ## Films
 
@@ -194,13 +196,13 @@ definitions and expected results are unchanged by this seed PR.
 
 Build-2 adds compatibility **login accounts** (separate users, not aliases for existing owners):
 
-| Master login               | Role / profile                          | Password environment before the FIRST seed                             |
-| -------------------------- | --------------------------------------- | ---------------------------------------------------------------------- |
-| `customer@cinehub.vn`      | CUSTOMER                                | `CINEHUB_DEMO_CUSTOMER_PASSWORD` = master UC02/06 Customer password    |
-| `admin@cinehub.vn`         | ADMIN                                   | `CINEHUB_DEMO_ADMIN_PASSWORD` = master UC02 Admin password             |
-| `distributor@cinehub.vn`   | DISTRIBUTOR / ACTIVE                    | `CINEHUB_DEMO_DISTRIBUTOR_PASSWORD` = master UC02 Distributor password |
-| `pending_dist@cinehub.vn`  | DISTRIBUTOR / PENDING_APPROVAL          | Same Distributor password variable                                     |
-| `rejected_dist@cinehub.vn` | DISTRIBUTOR / REJECTED, reason recorded | Same Distributor password variable                                     |
+| Master login                         | Role / profile                          | Password environment before the FIRST seed                             |
+| ------------------------------------ | --------------------------------------- | ---------------------------------------------------------------------- |
+| `minhphuc.nguyen2703@gmail.com`      | CUSTOMER                                | `CINEHUB_DEMO_CUSTOMER_PASSWORD` = master UC02/06 Customer password    |
+| `quochung.tran@cinehub.vn`           | ADMIN                                   | `CINEHUB_DEMO_ADMIN_PASSWORD` = master UC02 Admin password             |
+| `phuonganh.dang@hungdongpictures.vn` | DISTRIBUTOR / ACTIVE                    | `CINEHUB_DEMO_DISTRIBUTOR_PASSWORD` = master UC02 Distributor password |
+| `nhatminh.ho@saovietmedia.vn`        | DISTRIBUTOR / PENDING_APPROVAL          | Same Distributor password variable                                     |
+| `thaovy.bui@lamsonfilm.vn`           | DISTRIBUTOR / REJECTED, reason recorded | Same Distributor password variable                                     |
 
 Set these in your private `.env` before `--build-2`; each must be at least 8 characters. UC02
 uses different sample passwords for Customer, Admin and Distributor: copy each value from its
@@ -212,11 +214,11 @@ stored in SQL or committed configuration.
 
 Ownership fixtures use the original domain and `CINEHUB_DEMO_PASSWORD`:
 
-| Logical owner | Account                                  | Fresh build-2 data                                                                                               |
-| ------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Dist-A        | `distributor@scrum84.example.test`       | 24 films (12 source + 12 mixed DRAFT/PENDING/APPROVED/REJECTED), four request states, base bookings              |
-| Dist-B        | `distributor-b@scrum84.example.test`     | One APPROVED film, one PENDING request, two paid one-ticket bookings in Demo R1 at 10:00 on first-seed day +1/+2 |
-| Dist-Empty    | `distributor-empty@scrum84.example.test` | ACTIVE; no film, request, screening or sale                                                                      |
+| Logical owner | Account                               | Fresh build-2 data                                                                                               |
+| ------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Dist-A        | `giabao.nguyen@anhsaofilm.vn`         | 24 films (12 source + 12 mixed DRAFT/PENDING/APPROVED/REJECTED), four request states, base bookings              |
+| Dist-B        | `khanhduy.pham@daiduongfilm.vn`       | One APPROVED film, one PENDING request, two paid one-ticket bookings in Demo R1 at 10:00 on first-seed day +1/+2 |
+| Dist-Empty    | `thanhtam.vo@thienhaentertainment.vn` | ACTIVE; no film, request, screening or sale                                                                      |
 
 The Dist-B movie marker is `SCRUM-152/movie/owner/13`; its request marker is
 `SCRUM-152/request/dist-b`. Resolve IDs with `verify-build2.sql`, never hard-code auto-generated IDs.
@@ -230,7 +232,7 @@ fixtures for owner filtering, not fixed expected totals for UC21.
 | UC02 Login                                                      | Compatibility `@cinehub.vn` login accounts above, configured to the exact case passwords before first seed. Negative/blank/nonexistent values remain as written.                                                                                                                                                                                                                                                                                                                                                                          |
 | UC03 Profile, UC24 Logout                                       | Base Customer A/B and their sessions/preferences, or an explicitly recorded compatibility user. Upload/avatar validation needs the case files.                                                                                                                                                                                                                                                                                                                                                                                            |
 | UC04 Catalogue, UC05 Search                                     | Base source films and genres; build-2 adds more APPROVED/hidden-status films. Resolve movie IDs/titles from SQL; results/counts differ from a fresh base-only database.                                                                                                                                                                                                                                                                                                                                                                   |
-| UC06 Movie details                                              | `customer@cinehub.vn` for login/resume; resolve an APPROVED movie with future screenings, a non-public movie and a coming-soon movie without screenings. Literal IDs 1/2/999999, already-started-today and missing-trailer variants need the specific case preconditions; do not assume they match seed IDs.                                                                                                                                                                                                                              |
+| UC06 Movie details                                              | `minhphuc.nguyen2703@gmail.com` for login/resume; resolve an APPROVED movie with future screenings, a non-public movie and a coming-soon movie without screenings. Literal IDs 1/2/999999, already-started-today and missing-trailer variants need the specific case preconditions; do not assume they match seed IDs.                                                                                                                                                                                                                    |
 | UC07 Hold, UC08 Checkout                                        | Base rooms/prices + build-2 empty future screenings; prepare the case's seats/hold state in an isolated database. Preserve PA4 case fixtures/expected prices. PA5 voucher case TC-UC08-08 remains N/A, not a seed feature.                                                                                                                                                                                                                                                                                                                |
 | UC09 Booking history, UC10 Cancel booking                       | Base Customer A–F VALID/PAST/CANCELLED purchases and completed refunds. Select a future eligible booking for cancellation; record its ID and cancellation cutoff.                                                                                                                                                                                                                                                                                                                                                                         |
 | UC11 Film submit, UC12 Request, UC13 Track                      | Dist-A/B for ownership isolation; Dist-Empty for empty state; A's >20 mixed film records for pagination. B has its own film AND request. Exact rejection reasons, two-room linked request, date ranges, upload files and fault injection must still be prepared from each case.                                                                                                                                                                                                                                                           |
@@ -277,3 +279,11 @@ All 25 seed records now require a release date, runtime, classification, synopsi
 The unreleased Ice Age: Boiling Point draft was replaced by the released Lo To (100 minutes, T16); no unverified 94-minute/P assumption remains. The exact legacy draft can migrate in place only when unchanged and without screenings. The public catalogue uses Godzilla Minus Zero (135 minutes), with its correct poster. Dune Part One's 165-minute Vietnam rerun is explicitly distinguished from the original edition; Dune Part Two here is the 166-minute 2024 source work. Distinct editions must not be silently substituted.
 
 Official trailer links were supplied for all films, including Amrum, Madoka, Uranus, Kumanthong, North and Don Hang Ma Am. Bo Gia's review video was replaced by its official trailer. REJECTED is a synthetic rights-document workflow case and no longer incorrectly asserts that Don Hang Ma Am has no official trailer.
+
+## SCRUM-193 identity compatibility
+
+Current seed commands create realistic identities by default. See [handoff and verification](../../docs/demo/README.md).
+`--legacy-identities` is only for reproducing the historical SCRUM-152 integration fixtures on an isolated database.
+It refuses databases containing current identities. The original build-1 baseline is obtained by checking out its immutable tag.
+Old emails remain only as migration keys in the manifest/SQL and in historical evidence or explicit legacy tests.
+Do not rewrite previous test logs or results to use the new emails.

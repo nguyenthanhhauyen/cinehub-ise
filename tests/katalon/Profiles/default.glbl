@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <GlobalVariableEntities>
-  <description>Build-1 demo account identifiers; supply passwords locally or through environment variables.</description>
+  <description>Current SCRUM-193 demo identities. Set expectedAutCommit to the full clean AUT SHA; supply passwords locally.</description>
   <name>default</name>
   <tag>SCRUM-124</tag>
   <defaultProfile>true</defaultProfile>
@@ -24,7 +24,7 @@
   </GlobalVariableEntity>
   <GlobalVariableEntity>
     <description>CINEHUB_CUSTOMER_EMAIL overrides this profile.</description>
-    <initValue>'customer-a@scrum84.example.test'</initValue>
+    <initValue>'camgiang.tran2106@gmail.com'</initValue>
     <name>customerEmail</name>
     <protected>false</protected>
   </GlobalVariableEntity>
@@ -36,7 +36,7 @@
   </GlobalVariableEntity>
   <GlobalVariableEntity>
     <description>CINEHUB_ADMIN_EMAIL overrides this profile.</description>
-    <initValue>'admin@scrum84.example.test'</initValue>
+    <initValue>'minhkhoa.nguyen@cinehub.vn'</initValue>
     <name>adminEmail</name>
     <protected>false</protected>
   </GlobalVariableEntity>
@@ -48,7 +48,7 @@
   </GlobalVariableEntity>
   <GlobalVariableEntity>
     <description>CINEHUB_DISTRIBUTOR_EMAIL overrides this profile.</description>
-    <initValue>'distributor@scrum84.example.test'</initValue>
+    <initValue>'giabao.nguyen@anhsaofilm.vn'</initValue>
     <name>distributorEmail</name>
     <protected>false</protected>
   </GlobalVariableEntity>
@@ -74,6 +74,12 @@
     <description>CINEHUB_REQUIRED_MESSAGE overrides this profile.</description>
     <initValue>'Vui lòng nhập thông tin bắt buộc.'</initValue>
     <name>requiredMessage</name>
+    <protected>false</protected>
+  </GlobalVariableEntity>
+  <GlobalVariableEntity>
+    <description>Required full SHA for current demo; CINEHUB_EXPECTED_AUT_COMMIT overrides this value.</description>
+    <initValue>''</initValue>
+    <name>expectedAutCommit</name>
     <protected>false</protected>
   </GlobalVariableEntity>
 </GlobalVariableEntities>
