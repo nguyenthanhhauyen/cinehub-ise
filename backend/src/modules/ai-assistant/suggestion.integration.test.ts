@@ -215,7 +215,7 @@ describePg('UC23 Suggested for You on real PostgreSQL (HTTP)', { concurrency: fa
          SELECT 1, 'A', n, (SELECT id FROM seat_types WHERE code = 'STANDARD'), 1, n, 1
          FROM generate_series(1, 12) n ORDER BY n`,
     );
-    // Movies 1-4 are published (3 are Now Showing, 5 is Coming Soon), 6 is a draft.
+    // Movies 1-5 are published (1-4 have scheduled showtimes from today -> Now Showing, 5 has none -> Coming Soon), 6 is a draft.
     await pool.query(
       `INSERT INTO movies (distributor_id, title, synopsis, duration_min, release_date, status, poster_path)
       VALUES
@@ -234,7 +234,10 @@ describePg('UC23 Suggested for You on real PostgreSQL (HTTP)', { concurrency: fa
     ids.m2past = await showtime(2, '-6 days');
     ids.m3past = await showtime(3, '-8 days');
     ids.m4past = await showtime(4, '-4 days');
+    ids.m1future = await showtime(1, '1 day');
     ids.m4future = await showtime(4, '2 days');
+    ids.m2future = await showtime(2, '3 days');
+    ids.m3future = await showtime(3, '5 days');
   });
 
   async function showtime(movieId: number, offset: string): Promise<string> {
@@ -533,13 +536,13 @@ describePg('UC23 Suggested for You on real PostgreSQL (HTTP)', { concurrency: fa
     const res = await suggestions(await login(CARA.email));
     assert.equal(res.data.label, 'EXPLORE');
     assert.equal(res.data.title, 'Khám phá phim');
-    // Now Showing newest first, then Coming Soon.
+    // Now Showing by earliest scheduled showtime from today (+1d, +2d, +3d, +5d), then Coming Soon.
     assert.deepEqual(
       res.data.items.map((i) => [i.movie.id, i.movie.group, i.reason]),
       [
         ['1', 'NOW_SHOWING', null],
-        ['2', 'NOW_SHOWING', null],
         ['4', 'NOW_SHOWING', null],
+        ['2', 'NOW_SHOWING', null],
         ['3', 'NOW_SHOWING', null],
         ['5', 'COMING_SOON', null],
       ],
@@ -710,5 +713,73 @@ describePg('UC23 Suggested for You on real PostgreSQL (HTTP)', { concurrency: fa
     );
     assert.equal(await usageOf(ALICE.id), 1);
     assert.equal(await usageOf(BOB.id), 1);
+  });
+
+  // ---- SCRUM-192: showtime-based grouping & ordering ----------------------------------------
+  test('SCRUM-192: approved movie with today release_date and no/cancelled showtime is COMING_SOON until scheduled', async () => {
+    // Set movie 5 release_date to current_date (just like film submission does) with only a CANCELLED showtime.
+    await pool.query(`UPDATE movies SET release_date = current_date WHERE id = 5`);
+    await pool.query(
+      `INSERT INTO showtimes (movie_id, room_id, start_time, cleaning_minutes, end_time, status, cancel_reason, created_by)
+       SELECT 5, 1, s, 15, s + interval '2 hours', 'CANCELLED', 'Cancelled test', 2
+         FROM (SELECT clock_timestamp() + interval '4 days' AS s) x`,
+    );
+
+    const caraCookie = await login(CARA.email);
+    const exploreBefore = await suggestions(caraCookie);
+    assert.equal(exploreBefore.data.label, 'EXPLORE');
+    const m5Before = exploreBefore.data.items.find((i) => i.movie.id === '5');
+    assert.equal(m5Before?.movie.group, 'COMING_SOON');
+
+    // Generate an AI suggestion list for Alice while movie 5 is COMING_SOON.
+    await prefer(ALICE, ACTION);
+    const aliceCookie = await login(ALICE.email);
+    const aiBefore = await suggestions(aliceCookie);
+    assert.equal(aiBefore.data.label, 'AI');
+    const promptBefore = JSON.parse(
+      /<candidates>(.*)<\/candidates>/s.exec(lastRequest!.userPrompt)![1]!,
+    ) as { movieId: string; status: string }[];
+    assert.equal(promptBefore.find((c) => c.movieId === '5')?.status, 'sắp chiếu');
+
+    // Now schedule a real showtime for movie 5 -> flips to NOW_SHOWING and invalidates cached input_hash.
+    await showtime(5, '12 hours');
+    const exploreAfter = await suggestions(caraCookie);
+    assert.deepEqual(
+      exploreAfter.data.items.map((i) => [i.movie.id, i.movie.group]),
+      [
+        ['5', 'NOW_SHOWING'], // +12h (earliest!)
+        ['1', 'NOW_SHOWING'], // +1d
+        ['4', 'NOW_SHOWING'], // +2d
+        ['2', 'NOW_SHOWING'], // +3d
+        ['3', 'NOW_SHOWING'], // +5d
+      ],
+    );
+
+    const invalidated = await suggestions(aliceCookie);
+    assert.equal(invalidated.data.fallbackReason, 'INPUTS_CHANGED');
+    assert.equal(providerCalls, 1);
+
+    const aiAfter = await suggestions(aliceCookie);
+    assert.equal(aiAfter.data.label, 'AI');
+    assert.equal(providerCalls, 2);
+    const promptAfter = JSON.parse(
+      /<candidates>(.*)<\/candidates>/s.exec(lastRequest!.userPrompt)![1]!,
+    ) as { movieId: string; status: string }[];
+    assert.equal(promptAfter.find((c) => c.movieId === '5')?.status, 'đang chiếu');
+  });
+
+  test('SCRUM-192: Popular fallback tie-breaks by title ASC, id ASC (not release_date)', async () => {
+    // Movie 2 ('Phim Chính Kịch', older release_date) and Movie 3 ('Phim Khoa Học', even older)
+    // vs Movie 1 ('Phim Hành Động', newest release_date): all get 1 valid ticket each.
+    await book(BOB, ids.m1past!, [1]);
+    await book(BOB, ids.m2past!, [1]);
+    await book(BOB, ids.m3past!, [1]);
+    const res = await suggestions(await login(CARA.email));
+    assert.equal(res.data.label, 'POPULAR');
+    // Alphabetical Vietnamese/C title order among tied sold=1: 'Phim Chính Kịch' (2), 'Phim Hành Động' (1), 'Phim Khoa Học' (3).
+    assert.deepEqual(
+      res.data.items.map((i) => i.movie.id),
+      ['2', '1', '3'],
+    );
   });
 });

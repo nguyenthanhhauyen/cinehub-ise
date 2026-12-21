@@ -137,6 +137,14 @@ if (!url) {
         'utf8',
       );
       await pool.query(schemaSql);
+      await pool.query(`
+        CREATE TABLE showtimes (
+          id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          movie_id   BIGINT NOT NULL REFERENCES movies(id),
+          start_time TIMESTAMPTZ NOT NULL,
+          status     TEXT NOT NULL DEFAULT 'SCHEDULED' CHECK (status IN ('SCHEDULED','CANCELLED'))
+        );
+      `);
       distributorStatusService = new DistributorStatusService(new PgAccountsRepository());
       service = new ApprovalService(
         pool,
@@ -152,7 +160,7 @@ if (!url) {
 
     beforeEach(async () => {
       await pool.query(
-        'TRUNCATE audit_log, notifications, movie_genres, movies, genres, distributor_profiles, users RESTART IDENTITY CASCADE',
+        'TRUNCATE showtimes, audit_log, notifications, movie_genres, movies, genres, distributor_profiles, users RESTART IDENTITY CASCADE',
       );
       adminAId = await insertUser('ADMIN', 'admin-a@example.com', 'Quản trị A');
       adminBId = await insertUser('ADMIN', 'admin-b@example.com', 'Quản trị B');
@@ -470,7 +478,7 @@ if (!url) {
         );
       });
 
-      test('approve publishes movie so CatalogService.listMovies returns it immediately', async () => {
+      test('approve publishes movie to COMING_SOON until a showtime is scheduled (UC16 / SCRUM-192)', async () => {
         const distId = await insertDistributor({
           email: 'pub@dist.test',
           fullName: 'Publisher',
@@ -488,8 +496,8 @@ if (!url) {
           genres: ['Khoa Học Viễn Tưởng'],
         });
 
-        const beforeCatalog = await catalogService.listMovies({ group: 'NOW_SHOWING' });
-        assert.equal(beforeCatalog.data.length, 0);
+        assert.equal((await catalogService.listMovies({ group: 'COMING_SOON' })).data.length, 0);
+        assert.equal((await catalogService.listMovies({ group: 'NOW_SHOWING' })).data.length, 0);
 
         const approved = await service.reviewMovie(adminAId, movieId, { action: 'APPROVE' });
         assert.equal(approved.status, 'APPROVED');
@@ -499,10 +507,25 @@ if (!url) {
         assert.match(approved.reviewedAt, VN_ISO_RE);
         assert.equal('releaseDate' in (approved as unknown as Record<string, unknown>), false);
 
-        const afterCatalog = await catalogService.listMovies({ group: 'NOW_SHOWING' });
-        assert.equal(afterCatalog.data.length, 1);
-        assert.equal(afterCatalog.data[0]!.id, movieId);
-        assert.equal(afterCatalog.data[0]!.title, 'Hành Tinh Mới');
+        // No showtime yet -> published in COMING_SOON, NOT NOW_SHOWING (regardless of release_date).
+        const afterComingSoon = await catalogService.listMovies({ group: 'COMING_SOON' });
+        assert.equal(afterComingSoon.data.length, 1);
+        assert.equal(afterComingSoon.data[0]!.id, movieId);
+        assert.equal(afterComingSoon.data[0]!.title, 'Hành Tinh Mới');
+        assert.equal(afterComingSoon.data[0]!.group, 'COMING_SOON');
+        assert.equal((await catalogService.listMovies({ group: 'NOW_SHOWING' })).data.length, 0);
+
+        // Scheduling a showtime from today on moves the movie to NOW_SHOWING.
+        await pool.query(
+          `INSERT INTO showtimes (movie_id, start_time, status)
+           VALUES ($1, '2026-11-20T09:00:00Z', 'SCHEDULED')`,
+          [movieId],
+        );
+        const afterNowShowing = await catalogService.listMovies({ group: 'NOW_SHOWING' });
+        assert.equal(afterNowShowing.data.length, 1);
+        assert.equal(afterNowShowing.data[0]!.id, movieId);
+        assert.equal(afterNowShowing.data[0]!.group, 'NOW_SHOWING');
+        assert.equal((await catalogService.listMovies({ group: 'COMING_SOON' })).data.length, 0);
 
         const audits = await pool.query(
           `SELECT action, actor_id::text

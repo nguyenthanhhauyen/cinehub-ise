@@ -65,7 +65,7 @@ export function BackLink({ to, label }: { to: string; label: string }) {
   );
 }
 
-function MovieDetailsView({
+export function MovieDetailsView({
   movie,
   showtimes,
   onMovieUnavailable,
@@ -78,7 +78,6 @@ function MovieDetailsView({
   const formats = formatsOf(showtimes);
   const fromPrice = lowestPrice(showtimes);
   const hasShowtimes = showtimes.length > 0;
-  const releaseYear = movie.releaseDate?.slice(0, 4) || '2025';
   const groupLabel = movie.group === 'COMING_SOON' ? 'Sắp chiếu' : 'Đang chiếu';
 
   return (
@@ -164,25 +163,20 @@ function MovieDetailsView({
                 <h1 className="details-editorial-title">{movie.title}</h1>
                 <p className="details-editorial-meta">
                   <span className="details-meta-badge">{groupLabel}</span>
-                  <span>{releaseYear}</span>
                   <span>{formatDuration(movie.durationMin)}</span>
                   {formats.length > 0 && <span>{formats.join(', ')}</span>}
                 </p>
               </header>
 
               <div className="details-info-glass">
-                <dl className="details-credits">
-                  <div className="details-credit-row">
-                    <dt>Khởi chiếu</dt>
-                    <dd>{formatDate(movie.releaseDate)}</dd>
-                  </div>
-                  {formats.length > 0 && (
+                {formats.length > 0 && (
+                  <dl className="details-credits">
                     <div className="details-credit-row">
                       <dt>Định dạng</dt>
                       <dd>{formats.join(' / ')}</dd>
                     </div>
-                  )}
-                </dl>
+                  </dl>
+                )}
 
                 <section className="details-synopsis" aria-labelledby="synopsis-title">
                   <h2 id="synopsis-title" className="details-section-heading">

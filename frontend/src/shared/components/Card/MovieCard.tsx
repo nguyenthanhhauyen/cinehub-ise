@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from '../../../app/Link.js';
 import { apiRequest } from '../../api/http.js';
-import { formatDate, formatDuration } from '../../utils/format.js';
+import { formatDuration } from '../../utils/format.js';
 import { MoviePoster } from './MoviePoster.js';
 
 export interface MovieCardData {
   id: string;
   title: string;
   durationMin: number;
-  releaseDate: string;
+  releaseDate?: string;
   posterUrl: string | null;
   genres: string[];
   group: 'NOW_SHOWING' | 'COMING_SOON';
@@ -119,10 +119,7 @@ export function MovieCard({ movie }: { movie: MovieCardData }) {
           <Link to={detailsPath}>{movie.title}</Link>
         </h3>
         <p className="movie-card-meta">{movie.genres.join(', ') || 'Chưa phân loại'}</p>
-        <p className="movie-card-meta">
-          {formatDuration(movie.durationMin)}
-          {comingSoon && `, Khởi chiếu ${formatDate(movie.releaseDate)}`}
-        </p>
+        <p className="movie-card-meta">{formatDuration(movie.durationMin)}</p>
         <div className="movie-card-actions">
           <Link to={detailsPath} className="btn btn-outline btn-compact">
             Chi tiết

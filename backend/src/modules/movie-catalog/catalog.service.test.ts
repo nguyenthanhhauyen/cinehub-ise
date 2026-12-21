@@ -228,3 +228,36 @@ test('listGenres returns the repository genres', async () => {
     { id: '1', name: 'Hành Động' },
   ]);
 });
+
+test('group is derived strictly from repository is_released flag, never from release_date', async () => {
+  const pastReleaseNoShowtime: MovieDetailsRow = {
+    ...movie,
+    id: '20',
+    release_date: '2026-11-01',
+    is_released: false,
+  };
+  const futureReleaseWithShowtime: MovieDetailsRow = {
+    ...movie,
+    id: '21',
+    release_date: '2026-12-31',
+    is_released: true,
+  };
+  const { repo } = fakeRepo({
+    async listMovies(group) {
+      return {
+        rows: group === 'COMING_SOON' ? [pastReleaseNoShowtime] : [futureReleaseWithShowtime],
+        total: 1,
+      };
+    },
+    async findPublishedMovie(id) {
+      if (id === '20') return pastReleaseNoShowtime;
+      if (id === '21') return futureReleaseWithShowtime;
+      return null;
+    },
+  });
+  const service = new CatalogService(repo, () => NOW);
+  assert.equal((await service.listMovies({ group: 'COMING_SOON' })).data[0]!.group, 'COMING_SOON');
+  assert.equal((await service.listMovies({ group: 'NOW_SHOWING' })).data[0]!.group, 'NOW_SHOWING');
+  assert.equal((await service.getMovie('20')).group, 'COMING_SOON');
+  assert.equal((await service.getMovie('21')).group, 'NOW_SHOWING');
+});

@@ -54,8 +54,26 @@ interface MovieRow {
   is_released: boolean;
 }
 
-// Only APPROVED movies are published. "Now Showing" = released on or before today (cinema local
-// day), "Coming Soon" = released later, exactly as in the catalogue (UC04 step 2).
+// Only APPROVED movies are published. "Now Showing" = at least one scheduled showtime from today
+// on (cinema local day), "Coming Soon" = approved movie without one, matching the catalogue
+// (SAD 4.2 / UC04 step 2).
+const TODAY_START_SQL = `(date_trunc('day', clock_timestamp() AT TIME ZONE '${CINEMA_TIME_ZONE}') AT TIME ZONE '${CINEMA_TIME_ZONE}')`;
+
+const HAS_SHOWTIME_FROM_TODAY = `EXISTS (
+  SELECT 1 FROM showtimes sh
+   WHERE sh.movie_id = m.id
+     AND sh.status = 'SCHEDULED'
+     AND sh.start_time >= ${TODAY_START_SQL}
+)`;
+
+const NEXT_SHOWTIME_SQL = `(
+  SELECT min(sh.start_time)
+    FROM showtimes sh
+   WHERE sh.movie_id = m.id
+     AND sh.status = 'SCHEDULED'
+     AND sh.start_time >= ${TODAY_START_SQL}
+)`;
+
 const MOVIE_COLUMNS = `
   m.id::text AS id, m.title, m.duration_min,
   to_char(m.release_date, 'YYYY-MM-DD') AS release_date, m.poster_path,
@@ -65,7 +83,7 @@ const MOVIE_COLUMNS = `
   COALESCE((SELECT array_agg(g.id::text ORDER BY g.id)
               FROM movie_genres mg JOIN genres g ON g.id = mg.genre_id
              WHERE mg.movie_id = m.id), '{}') AS genre_ids,
-  m.release_date <= (clock_timestamp() AT TIME ZONE '${CINEMA_TIME_ZONE}')::date AS is_released`;
+  ${HAS_SHOWTIME_FROM_TODAY} AS is_released`;
 
 function toMovie(row: MovieRow): CandidateMovie {
   return {
@@ -161,11 +179,13 @@ export class PgSuggestionRepository implements SuggestionRepository {
   /** UC23 step 3: published "Now Showing" and "Coming Soon" movies, the most relevant first. */
   async listCandidates(db: Db, signals: UserSignals): Promise<CandidateMovie[]> {
     const { rows } = await db.query<MovieRow>(
-      `SELECT * FROM (SELECT ${MOVIE_COLUMNS} FROM movies m WHERE m.status = 'APPROVED') x
-        ORDER BY x.is_released DESC,
-                 CASE WHEN x.is_released THEN x.release_date END DESC,
-                 CASE WHEN NOT x.is_released THEN x.release_date END ASC,
-                 x.title, x.id
+      `SELECT id, title, duration_min, release_date, poster_path, genres, genre_ids, is_released
+         FROM (
+           SELECT ${MOVIE_COLUMNS}, ${NEXT_SHOWTIME_SQL} AS next_showtime_at
+             FROM movies m
+            WHERE m.status = 'APPROVED'
+         ) x
+        ORDER BY x.is_released DESC, x.next_showtime_at ASC NULLS LAST, x.title ASC, x.id::bigint ASC
         LIMIT ${CATALOGUE_READ_LIMIT}`,
     );
     return rankCandidates(rows.map(toMovie), signals);
@@ -265,21 +285,23 @@ export class PgSuggestionRepository implements SuggestionRepository {
                   AND b.created_at >= clock_timestamp() - make_interval(days => $2)
                 GROUP BY s.movie_id) p ON p.movie_id = m.id
         WHERE m.status = 'APPROVED'
-        ORDER BY p.sold DESC, m.release_date DESC, m.id
+        ORDER BY p.sold DESC, m.title ASC, m.id ASC
         LIMIT $1`,
       [limit, POPULAR_WINDOW_DAYS],
     );
     return rows.map(toSuggestedMovie);
   }
 
-  /** "Explore Movies": the normal catalogue order (Now Showing newest first, then Coming Soon). */
+  /** "Explore Movies": the normal catalogue order (Now Showing by next showtime, then Coming Soon). */
   async listExplore(db: Db, limit: number): Promise<SuggestedMovie[]> {
     const { rows } = await db.query<MovieRow>(
-      `SELECT * FROM (SELECT ${MOVIE_COLUMNS} FROM movies m WHERE m.status = 'APPROVED') x
-        ORDER BY x.is_released DESC,
-                 CASE WHEN x.is_released THEN x.release_date END DESC,
-                 CASE WHEN NOT x.is_released THEN x.release_date END ASC,
-                 x.title, x.id
+      `SELECT id, title, duration_min, release_date, poster_path, genres, genre_ids, is_released
+         FROM (
+           SELECT ${MOVIE_COLUMNS}, ${NEXT_SHOWTIME_SQL} AS next_showtime_at
+             FROM movies m
+            WHERE m.status = 'APPROVED'
+         ) x
+        ORDER BY x.is_released DESC, x.next_showtime_at ASC NULLS LAST, x.title ASC, x.id::bigint ASC
         LIMIT $1`,
       [limit],
     );

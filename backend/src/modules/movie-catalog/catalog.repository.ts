@@ -47,8 +47,27 @@ export interface CatalogRepository {
   listUpcomingShowtimes(movieId: string, asOf: Date): Promise<ShowtimeRow[]>;
 }
 
-// Only APPROVED movies are published (UC06 precondition). The local "today" decides the group:
-// released on or before today = Now Showing, released later = Coming Soon (UC04 step 2).
+// Only APPROVED movies are published (UC06 precondition). Per SAD 4.2, release groups follow
+// scheduled showtimes from the cinema's local "today" on rather than m.release_date:
+// - NOW_SHOWING: approved movie with at least one SCHEDULED showtime starting from today (+07:00).
+// - COMING_SOON: approved movie with no such showtime yet.
+const TODAY_START_SQL = `(date_trunc('day', $1::timestamptz AT TIME ZONE '${CINEMA_TIME_ZONE}') AT TIME ZONE '${CINEMA_TIME_ZONE}')`;
+
+const HAS_SHOWTIME_FROM_TODAY = `EXISTS (
+  SELECT 1 FROM showtimes sh
+   WHERE sh.movie_id = m.id
+     AND sh.status = 'SCHEDULED'
+     AND sh.start_time >= ${TODAY_START_SQL}
+)`;
+
+const NEXT_SHOWTIME_SQL = `(
+  SELECT min(sh.start_time)
+    FROM showtimes sh
+   WHERE sh.movie_id = m.id
+     AND sh.status = 'SCHEDULED'
+     AND sh.start_time >= ${TODAY_START_SQL}
+)`;
+
 const MOVIE_COLUMNS = `
   m.id::text AS id, m.title, m.duration_min,
   to_char(m.release_date, 'YYYY-MM-DD') AS release_date,
@@ -59,17 +78,17 @@ const MOVIE_COLUMNS = `
       WHERE mg.movie_id = m.id),
     '{}'
   ) AS genres,
-  m.release_date <= ($1::timestamptz AT TIME ZONE '${CINEMA_TIME_ZONE}')::date AS is_released`;
+  ${HAS_SHOWTIME_FROM_TODAY} AS is_released`;
 
 const GROUP_FILTER: Record<MovieGroup, string> = {
-  NOW_SHOWING: `m.release_date <= ($1::timestamptz AT TIME ZONE '${CINEMA_TIME_ZONE}')::date`,
-  COMING_SOON: `m.release_date > ($1::timestamptz AT TIME ZONE '${CINEMA_TIME_ZONE}')::date`,
+  NOW_SHOWING: HAS_SHOWTIME_FROM_TODAY,
+  COMING_SOON: `NOT ${HAS_SHOWTIME_FROM_TODAY}`,
 };
 
-// Newest releases first for Now Showing; the nearest release first for Coming Soon.
+// Earliest scheduled showtime from today first for Now Showing; alphabetical for Coming Soon.
 const GROUP_ORDER: Record<MovieGroup, string> = {
-  NOW_SHOWING: 'm.release_date DESC, m.title, m.id',
-  COMING_SOON: 'm.release_date ASC, m.title, m.id',
+  NOW_SHOWING: `${NEXT_SHOWTIME_SQL} ASC NULLS LAST, m.title ASC, m.id ASC`,
+  COMING_SOON: 'm.title ASC, m.id ASC',
 };
 
 export class PgCatalogRepository implements CatalogRepository {
@@ -122,9 +141,14 @@ export class PgCatalogRepository implements CatalogRepository {
     const filterParams = [...params];
     const [page, count] = await Promise.all([
       this.pool.query<MovieRow>(
-        `SELECT ${MOVIE_COLUMNS} FROM movies m WHERE ${where}
-         ORDER BY m.release_date DESC, m.title, m.id
-         LIMIT ${bind(limit)} OFFSET ${bind(offset)}`,
+        `SELECT id, title, duration_min, release_date, poster_path, genres, is_released
+           FROM (
+             SELECT ${MOVIE_COLUMNS}, ${NEXT_SHOWTIME_SQL} AS next_showtime_at
+               FROM movies m
+              WHERE ${where}
+           ) x
+          ORDER BY x.is_released DESC, x.next_showtime_at ASC NULLS LAST, x.title ASC, x.id::bigint ASC
+          LIMIT ${bind(limit)} OFFSET ${bind(offset)}`,
         params,
       ),
       this.pool.query<{ total: string }>(
