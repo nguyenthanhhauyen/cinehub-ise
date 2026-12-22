@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button } from '../../shared/components/Button/Button.js';
+import { SkeletonBlock } from '../../shared/components/Skeleton/Skeleton.js';
 import { formatVnd } from '../../shared/utils/format.js';
 import type { SalesFigures } from './revenueApi.js';
 
@@ -8,18 +9,29 @@ export interface BreakdownRow extends SalesFigures {
   label: string;
 }
 
+const numberFormat = new Intl.NumberFormat('vi-VN');
+const DEFAULT_PAGE_SIZE = 5;
+
+function formatCount(value: number): string {
+  return numberFormat.format(value);
+}
+
 /** The figures of one UC14 breakdown as a table. */
 export function RevenueBreakdown({
   title,
   labelHeading,
   rows,
-  pageSize,
+  pageSize = DEFAULT_PAGE_SIZE,
+  loading = false,
+  emptyMessage = 'Chưa có dữ liệu trong kỳ đã chọn.',
 }: {
   title: string;
   labelHeading: string;
   rows: BreakdownRow[];
   /** When set, the table shows this many rows at a time with page controls. */
   pageSize?: number;
+  loading?: boolean;
+  emptyMessage?: string;
 }) {
   const [page, setPage] = useState(1);
   // A new report (another range or filter) starts again from the first page.
@@ -35,13 +47,15 @@ export function RevenueBreakdown({
     : rows;
 
   return (
-    <section className="revenue-panel">
+    <section className="revenue-panel revenue-breakdown-panel" aria-busy={loading || undefined}>
       <h2>{title}</h2>
       <div className="revenue-table-scroll">
         <table className="revenue-table">
           <thead>
             <tr>
-              <th scope="col">{labelHeading}</th>
+              <th scope="col" className="revenue-table-label-col">
+                {labelHeading}
+              </th>
               <th scope="col" className="is-number">
                 Số vé
               </th>
@@ -51,17 +65,41 @@ export function RevenueBreakdown({
             </tr>
           </thead>
           <tbody>
-            {visibleRows.map((row) => (
-              <tr key={row.key}>
-                <th scope="row">{row.label}</th>
-                <td className="is-number">{row.tickets}</td>
-                <td className="is-number">{formatVnd(row.revenue)}</td>
+            {loading ? (
+              [0, 1, 2].map((index) => (
+                <tr key={index} className="revenue-table-skeleton-row" aria-hidden="true">
+                  <td>
+                    <SkeletonBlock width="72%" height="1rem" />
+                  </td>
+                  <td className="is-number">
+                    <SkeletonBlock width="48px" height="1rem" />
+                  </td>
+                  <td className="is-number">
+                    <SkeletonBlock width="92px" height="1rem" />
+                  </td>
+                </tr>
+              ))
+            ) : visibleRows.length === 0 ? (
+              <tr>
+                <td colSpan={3} className="revenue-table-empty">
+                  {emptyMessage}
+                </td>
               </tr>
-            ))}
+            ) : (
+              visibleRows.map((row) => (
+                <tr key={row.key}>
+                  <th scope="row" className="revenue-table-label-cell">
+                    {row.label}
+                  </th>
+                  <td className="is-number">{formatCount(row.tickets)}</td>
+                  <td className="is-number">{formatVnd(row.revenue)}</td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>
-      {totalPages > 1 && (
+      {!loading && totalPages > 1 && (
         <div className="revenue-pagination">
           <Button
             type="button"

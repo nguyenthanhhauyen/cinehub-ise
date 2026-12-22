@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from '../../app/Link.js';
 import { navigate } from '../../app/router.js';
+import { SkeletonBlock, SkeletonRegion } from '../../shared/components/Skeleton/Skeleton.js';
 import { formatShowtime, formatVnd, roomLabel } from '../../shared/utils/format.js';
 import { useAuth } from '../auth/AuthContext.js';
 import { DistributorStatusNotice } from '../auth/StatusNotice.js';
@@ -21,7 +22,8 @@ const MODES: { key: PeriodMode; label: string }[] = [
 ];
 
 const FIRST_YEAR = 2026;
-const SHOWTIME_PAGE_SIZE = 10;
+const SHOWTIME_PAGE_SIZE = 5;
+const TICKET_COUNT_FORMAT = new Intl.NumberFormat('vi-VN');
 
 /** Today as `YYYY-MM-DD` in Vietnam time, whatever the browser's time zone. */
 const vietnamToday = () =>
@@ -267,9 +269,24 @@ export function RevenuePage() {
               {periodError}
             </div>
           ) : !current ? (
-            <p className="distributor-note" role="status">
-              Đang tải doanh thu…
-            </p>
+            <SkeletonRegion label="Đang tải doanh thu…">
+              <div className="revenue-loading-grid">
+                <div className="revenue-loading-totals">
+                  {[0, 1].map((index) => (
+                    <div key={index} className="revenue-panel revenue-loading-card">
+                      <SkeletonBlock width="45%" height="0.875rem" />
+                      <SkeletonBlock width="70%" height="1.5rem" />
+                    </div>
+                  ))}
+                </div>
+                <RevenueBreakdown
+                  title="Bảng doanh thu"
+                  labelHeading="Hạng mục"
+                  rows={[]}
+                  loading
+                />
+              </div>
+            </SkeletonRegion>
           ) : 'error' in current ? (
             <div className="distributor-error-box" role="alert">
               <span aria-hidden="true">(!) </span>
@@ -302,7 +319,7 @@ export function RevenuePage() {
                   </div>
                   <div className="revenue-panel">
                     <dt>Số vé đã bán</dt>
-                    <dd>{report.totals.tickets}</dd>
+                    <dd>{TICKET_COUNT_FORMAT.format(report.totals.tickets)}</dd>
                   </div>
                 </dl>
               </section>

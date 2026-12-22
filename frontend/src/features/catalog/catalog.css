@@ -66,7 +66,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   align-items: center;
-  padding: var(--space-8) var(--space-5);
+  padding: var(--space-10) var(--space-4);
   background:
     radial-gradient(ellipse 75% 65% at 78% 15%, rgba(0, 169, 255, 0.22) 0%, transparent 65%),
     radial-gradient(ellipse 60% 50% at 15% 90%, rgba(137, 207, 243, 0.28) 0%, transparent 60%),
@@ -83,6 +83,11 @@
   clip-path: url(#hero-cinema-arc);
   color: var(--color-text-deep);
   overflow: hidden;
+}
+@media (min-width: 540px) {
+  .featured-card.hero-split {
+    padding: var(--space-10) var(--space-6);
+  }
 }
 @media (min-width: 900px) {
   .featured-card.hero-split {
@@ -171,10 +176,11 @@
 .hero-headline {
   margin: 0;
   font-family: var(--font-family-heading);
-  font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.55rem, 3.2vw, 2.4rem);
   font-weight: var(--font-weight-black);
-  line-height: 1.15;
+  line-height: 1.18;
   letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--color-text-deep);
 }
 /* Borderless showcase directly inside the hero foyer */
@@ -345,16 +351,19 @@
 }
 .featured-pitch {
   margin: 0;
-  max-width: 38rem;
+  max-width: 36rem;
   color: var(--color-text-muted);
   font-size: var(--font-size-body);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 .featured-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-2);
+}
+.featured-actions .btn {
+  min-height: var(--touch-target-min);
 }
 .featured-cta-row {
   justify-content: center;

@@ -100,7 +100,7 @@
 .revenue-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: var(--space-5);
 }
 
@@ -302,40 +302,100 @@
   --chart-color: var(--chart-series-5);
 }
 
+.revenue-breakdown-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
 .revenue-table-scroll {
+  flex: 1 1 auto;
+  width: 100%;
   max-width: 100%;
+  min-height: 290px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-input);
+  background: var(--color-bg-surface);
 }
 
 .revenue-table {
   width: 100%;
+  min-width: 340px;
   border-collapse: collapse;
   font-size: var(--font-size-body);
 }
 
 .revenue-table th,
 .revenue-table td {
-  padding: var(--space-2);
+  padding: var(--space-3);
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .revenue-table thead th {
   font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-extrabold);
   color: var(--color-text-muted);
   background: var(--color-bg-subtle);
+  border-bottom-width: 2px;
+  white-space: nowrap;
 }
 
-.revenue-table tbody th {
+.revenue-table tbody th,
+.revenue-table tbody .revenue-table-label-cell {
   font-weight: var(--font-weight-medium);
   color: var(--color-text-deep);
+  overflow-wrap: anywhere;
+}
+
+.revenue-table tbody tr:last-child th,
+.revenue-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (hover: hover) {
+  .revenue-table tbody tr:not(.revenue-table-skeleton-row):hover {
+    background: var(--color-bg-subtle);
+  }
 }
 
 .revenue-table .is-number {
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+.revenue-table-skeleton-row .is-number > span {
+  display: inline-block;
+  margin-inline-start: auto;
+}
+
+.revenue-table-empty {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.revenue-loading-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.revenue-loading-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.revenue-loading-card {
+  display: grid;
+  gap: var(--space-2);
 }
 
 /* SCRUM-147: a long chart title wraps inside its own space, so the chart type buttons always stay
@@ -360,11 +420,25 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  margin-top: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+.revenue-pagination .btn {
+  min-height: var(--touch-target-min);
+  white-space: nowrap;
 }
 .revenue-pagination-info {
   margin: 0;
   font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 479px) {
+  .revenue-table th,
+  .revenue-table td {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-caption);
+  }
 }

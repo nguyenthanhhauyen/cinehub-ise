@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from '../../app/Link.js';
 import { navigate } from '../../app/router.js';
 import { ApiError } from '../../shared/api/http.js';
+import { SkeletonBlock, SkeletonRegion } from '../../shared/components/Skeleton/Skeleton.js';
 import { formatShowtime, formatVnd, roomLabel } from '../../shared/utils/format.js';
 import { useAuth } from '../auth/AuthContext.js';
 import { RevenueBreakdown } from '../distributor/RevenueBreakdown.js';
@@ -38,7 +39,8 @@ const MODES: { key: PeriodMode; label: string }[] = [
 ];
 
 const FIRST_YEAR = 2026;
-const SHOWTIME_PAGE_SIZE = 10;
+const SHOWTIME_PAGE_SIZE = 5;
+const TICKET_COUNT_FORMAT = new Intl.NumberFormat('vi-VN');
 
 const vietnamToday = () =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
@@ -474,9 +476,19 @@ export function AdminStatisticsPage() {
           {periodError}
         </div>
       ) : !current ? (
-        <p className="distributor-note" role="status">
-          Đang tải thống kê doanh thu…
-        </p>
+        <SkeletonRegion label="Đang tải thống kê doanh thu…">
+          <div className="revenue-loading-grid">
+            <div className="revenue-loading-totals">
+              {[0, 1, 2].map((index) => (
+                <div key={index} className="revenue-panel revenue-loading-card">
+                  <SkeletonBlock width="45%" height="0.875rem" />
+                  <SkeletonBlock width="70%" height="1.5rem" />
+                </div>
+              ))}
+            </div>
+            <RevenueBreakdown title="Bảng thống kê" labelHeading="Hạng mục" rows={[]} loading />
+          </div>
+        </SkeletonRegion>
       ) : 'error' in current ? (
         <div className="distributor-error-box" role="alert">
           <span aria-hidden="true">(!) </span>
@@ -510,12 +522,14 @@ export function AdminStatisticsPage() {
               </div>
               <div className="revenue-panel">
                 <dt>Số vé đã bán</dt>
-                <dd>{report.totals.tickets}</dd>
+                <dd>{TICKET_COUNT_FORMAT.format(report.totals.tickets)}</dd>
               </div>
               <div className="revenue-panel">
                 <dt>Phim bán chạy nhất</dt>
                 <dd className="admin-kpi-subval">
-                  {topMovie ? `${topMovie.title} (${topMovie.tickets} vé)` : 'Chưa có dữ liệu'}
+                  {topMovie
+                    ? `${topMovie.title} (${TICKET_COUNT_FORMAT.format(topMovie.tickets)} vé)`
+                    : 'Chưa có dữ liệu'}
                 </dd>
               </div>
             </dl>
