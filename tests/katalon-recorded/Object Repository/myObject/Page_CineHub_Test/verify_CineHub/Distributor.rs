@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description></description>
+   <name>Distributor</name>
+   <tag></tag>
+   <elementGuidId>a1acce6b-920f-4412-a4ca-30d798f41853</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>CSS</key>
+         <value>nav a[href="/distributor"]</value>
+      </entry>
+      <entry>
+         <key>XPATH</key>
+         <value>//nav//a[@href='/distributor']</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorCollection>
+      <entry>
+         <key>SMART_LOCATOR</key>
+         <value>internal:label=&quot;Điều hướng chính&quot;i >> internal:role=link[name=&quot;Cổng Nhà phát hành&quot;i]</value>
+      </entry>
+   </smartLocatorCollection>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>a</value>
+      <webElementGuid>c6eed87a-8d58-4ecb-b19a-91d395846558</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>href</name>
+      <type>Main</type>
+      <value>/distributor</value>
+      <webElementGuid>75f1dba4-b014-43f1-8e96-467796fb36c5</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>class</name>
+      <type>Main</type>
+      <value>is-active</value>
+      <webElementGuid>b580b1b9-df9d-4f6c-a14b-dc87b2cafc81</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>text</name>
+      <type>Main</type>
+      <value>Cổng Nhà phát hành</value>
+      <webElementGuid>7adc12bf-b37b-4df2-bb73-3623a8aba9ee</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>id(&quot;root&quot;)/header[@class=&quot;app-header&quot;]/nav[1]/a[@class=&quot;is-active&quot;]</value>
+      <webElementGuid>a47a25b3-8949-4c83-8f6e-de13ae986bd7</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:idRelative</name>
+      <type>Main</type>
+      <value>//nav//a[@href='/distributor']</value>
+      <webElementGuid>d9dae18a-f34d-43a5-8608-5505411e2e0b</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:link</name>
+      <type>Main</type>
+      <value>//a[contains(text(),'Cổng Nhà phát hành')]</value>
+      <webElementGuid>8f1caafa-08db-44e9-80cc-3fcbfcec6c94</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:neighbor</name>
+      <type>Main</type>
+      <value>(.//*[normalize-space(text()) and normalize-space(.)='Tìm phim'])[1]/following::a[1]</value>
+      <webElementGuid>43788aff-5abb-408e-93ed-4b5f897589db</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:neighbor</name>
+      <type>Main</type>
+      <value>(.//*[normalize-space(text()) and normalize-space(.)='Trang chủ'])[1]/following::a[2]</value>
+      <webElementGuid>784c3ec9-23a7-4179-9b67-8605cc8dd463</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:neighbor</name>
+      <type>Main</type>
+      <value>(.//*[normalize-space(text()) and normalize-space(.)='Demo Distributor'])[1]/preceding::a[1]</value>
+      <webElementGuid>dc91852e-f398-45a3-bd58-42a37bc050c9</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:neighbor</name>
+      <type>Main</type>
+      <value>(.//*[normalize-space(text()) and normalize-space(.)='Cổng Nhà phát hành'])[2]/preceding::a[1]</value>
+      <webElementGuid>10bb900a-9852-42f6-9761-cb140899e084</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:neighbor</name>
+      <type>Main</type>
+      <value>//*/text()[normalize-space(.)='Cổng Nhà phát hành']/parent::*</value>
+      <webElementGuid>7cc59e8f-6829-4aac-9119-ac2c3f3a1acc</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:href</name>
+      <type>Main</type>
+      <value>//a[contains(@href, '/distributor')]</value>
+      <webElementGuid>b8a2535d-7003-4d47-bdd3-f6f58791a80b</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:position</name>
+      <type>Main</type>
+      <value>//a[3]</value>
+      <webElementGuid>90dbdd92-1821-4ecf-b27b-48181e842645</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//a[@href = '/distributor' and (text() = 'Cổng Nhà phát hành' or . = 'Cổng Nhà phát hành')]</value>
+      <webElementGuid>ac1746e4-c887-420c-b03f-3ab56b4b137d</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>

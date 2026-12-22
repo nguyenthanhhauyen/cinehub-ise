@@ -12,6 +12,7 @@ export default tseslint.config(
       '_design-preview/**',
       // Katalon test-suite .ts files contain XML, not TypeScript source.
       'tests/katalon/Test Suites/**/*.ts',
+      'tests/katalon-recorded/Test Suites/**/*.ts',
     ],
   },
   eslint.configs.recommended,

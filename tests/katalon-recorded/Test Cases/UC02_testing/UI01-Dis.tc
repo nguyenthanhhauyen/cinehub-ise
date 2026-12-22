@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description></description>
+   <name>UI01-Dis</name>
+   <tag></tag>
+   <integratedEntity>
+      <productName>TESTOPS</productName>
+      <properties>
+         <entry>
+            <key>createdByName</key>
+            <value>Đoàn Hàm Triêm</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByName</key>
+            <value>Đoàn Hàm Triêm</value>
+         </entry>
+         <entry>
+            <key>createdByUuid</key>
+            <value>3daf2595-6387-492c-81e4-aeb5a3e19730</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByUuid</key>
+            <value>3daf2595-6387-492c-81e4-aeb5a3e19730</value>
+         </entry>
+      </properties>
+      <type>TESTCASE</type>
+   </integratedEntity>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>ea719dda-5776-48bf-9d46-9feebfa568f0</testCaseGuid>
+</TestCaseEntity>

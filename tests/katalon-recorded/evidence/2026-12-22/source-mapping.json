@@ -1,0 +1,82 @@
+{
+  "scope": "Recorded original execution results, before repository input adapters and failure-path cleanup; importing these sources is not a new Katalon execution.",
+  "cases": [
+    {
+      "case": "UC01_testing/UI01",
+      "originalScriptSHA256": "cc337690b108412fcb9559e0dcf41d9aee20b036d50f0e6bfd9780bae332ccda",
+      "sharedScript": "Scripts/UC01_testing/UI01/Script1797930145531.groovy",
+      "sharedScriptSHA256": "b3e6c9729965927097634a953e7600b8cfd4da0db00e8fbd6dd5ea68aebf76fa",
+      "assertionsPreservedExceptBaseUrlParameter": true
+    },
+    {
+      "case": "UC01_testing/UI02",
+      "originalScriptSHA256": "11dcdcc8eba95ecdae96738f6001a36d38305d589f637173c4f00aa5153ba355",
+      "sharedScript": "Scripts/UC01_testing/UI02/Script1797930145538.groovy",
+      "sharedScriptSHA256": "3195274e50f9f07aa7dbbda761a177c86fce691eedff3db93165540ea5c3b168",
+      "assertionsPreservedExceptBaseUrlParameter": true
+    },
+    {
+      "case": "UC01_testing/UI03",
+      "originalScriptSHA256": "8fecc0e252902d5f04419839346f3727fe5e179cf6a76c930a96fa9ce7f855c0",
+      "sharedScript": "Scripts/UC01_testing/UI03/Script1797930145542.groovy",
+      "sharedScriptSHA256": "c8e5b0c588090c3435618168e9b1e22d226412b780cc19797aa1b7e28a635459",
+      "assertionsPreservedExceptBaseUrlParameter": true
+    },
+    {
+      "case": "UC02_testing/UI01-Adm",
+      "originalScriptSHA256": "d76c06c3f325ff1cf7e599e11f26d7752ee7890ad86408a71160d19697fa47d3",
+      "sharedScript": "Scripts/UC02_testing/UI01-Adm/Script1797930129957.groovy",
+      "sharedScriptSHA256": "877a259e0b7b78c942956c269c8812c16a119a25a740802c33997128c4cff4b3",
+      "assertionsPreservedExceptBaseUrlParameter": true
+    },
+    {
+      "case": "UC02_testing/UI01-Cus",
+      "originalScriptSHA256": "8ff6168c9cef05a47eda75a386e3a7486e2e444bb97fb860bd1346b9620d999e",
+      "sharedScript": "Scripts/UC02_testing/UI01-Cus/Script1797930129980.groovy",
+      "sharedScriptSHA256": "f11b412123c31b98a6cc41245d64fa9098d11fa892e5a43a52940ba38cbeebe6",
+      "assertionsPreservedExceptBaseUrlParameter": true
+    },
+    {
+      "case": "UC02_testing/UI01-Dis",
+      "originalScriptSHA256": "1fb513e33b54c36dcb503429e42af3a62a9f89d4c7524da9a3133d1a83737dc4",
+      "sharedScript": "Scripts/UC02_testing/UI01-Dis/Script1797930129986.groovy",
+      "sharedScriptSHA256": "a0f33c44a444ed452f6c9d2fa888c1cf157223b77c87aa11f5b2e9d4cdf69f4a",
+      "assertionsPreservedExceptBaseUrlParameter": true
+    },
+    {
+      "case": "UC02_testing/UI02- WrongMail",
+      "originalScriptSHA256": "469e32baf677b7b85cd6810c406b5bd189813b4eda6301a683a2886e2f50caed",
+      "sharedScript": "Scripts/UC02_testing/UI02- WrongMail/Script1797930129990.groovy",
+      "sharedScriptSHA256": "655fce4d1d0b43f22fea9b231ebdf4e536942244d3ae850aade264af047116ad",
+      "assertionsPreservedExceptBaseUrlParameter": true
+    },
+    {
+      "case": "UC02_testing/UI02-WrongPass",
+      "originalScriptSHA256": "6b94c29c2daaa759441ceef6de7c04def7bea38cd66312ed21b13205f45f46bb",
+      "sharedScript": "Scripts/UC02_testing/UI02-WrongPass/Script1797930129996.groovy",
+      "sharedScriptSHA256": "01dd12a74d389a7189d3855d7d8e3df165b7d68c1e2e9b21fd93fc26da536c04",
+      "assertionsPreservedExceptBaseUrlParameter": true
+    },
+    {
+      "case": "UC02_testing/UI03_NoMail",
+      "originalScriptSHA256": "b02827c2bba9c07b9ea819701ecffaab03d78fca81f574b4a6eec78cddd18c23",
+      "sharedScript": "Scripts/UC02_testing/UI03_NoMail/Script1797930130000.groovy",
+      "sharedScriptSHA256": "fab10e0866c6b5c4b618d89d70a0dcde2919a58c892f529e68ca3d0611ce7786",
+      "assertionsPreservedExceptBaseUrlParameter": true
+    },
+    {
+      "case": "UC02_testing/UI03_Nopass",
+      "originalScriptSHA256": "ab4760d8e760faf5eeec5dbeb9f9cb3493d83305dc3cad3ccb24d147762cc697",
+      "sharedScript": "Scripts/UC02_testing/UI03_Nopass/Script1797930130005.groovy",
+      "sharedScriptSHA256": "c789c25e6ebe2f14b6136cc4ee9981a60d83674dc0ccaa42f759f6e650e414d2",
+      "assertionsPreservedExceptBaseUrlParameter": true
+    },
+    {
+      "case": "UC02_testing/UI03_NoPassNoMail",
+      "originalScriptSHA256": "6c8a80f645e2af60e6c09053f47c055498bfc9d3e68fad50d227e493d61e8ab8",
+      "sharedScript": "Scripts/UC02_testing/UI03_NoPassNoMail/Script1797930130010.groovy",
+      "sharedScriptSHA256": "800a78710cd1af0a2048d75ef3930a250168d5599ab1f7290fc207f24dedf229",
+      "assertionsPreservedExceptBaseUrlParameter": true
+    }
+  ]
+}

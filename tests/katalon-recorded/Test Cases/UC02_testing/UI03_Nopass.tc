@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description></description>
+   <name>UI03_Nopass</name>
+   <tag></tag>
+   <integratedEntity>
+      <productName>TESTOPS</productName>
+      <properties>
+         <entry>
+            <key>createdByName</key>
+            <value>Đoàn Hàm Triêm</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByName</key>
+            <value>Đoàn Hàm Triêm</value>
+         </entry>
+         <entry>
+            <key>createdByUuid</key>
+            <value>3daf2595-6387-492c-81e4-aeb5a3e19730</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByUuid</key>
+            <value>3daf2595-6387-492c-81e4-aeb5a3e19730</value>
+         </entry>
+      </properties>
+      <type>TESTCASE</type>
+   </integratedEntity>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>39b4aff4-e517-4aa0-8e8e-d1b68bab277c</testCaseGuid>
+</TestCaseEntity>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="UC01" time="48.4" tests="3" passed="3" failures="0" errors="0" incompleted="0" skipped="0">
+   <testsuite name="UC01" tests="3" passed="3" failures="0" errors="0" incompleted="0" skipped="0" time="48.4" timestamp="2026-12-22T09:33:20.374Z" id="Test Suites/new_test_suit/UC01" status="PASSED">
+      <testcase name="Test Cases/UC01_testing/UI01" time="21.556" classname="Test Cases/UC01_testing/UI01" status="PASSED">
+         </testcase>
+      <testcase name="Test Cases/UC01_testing/UI02" time="13.335" classname="Test Cases/UC01_testing/UI02" status="PASSED">
+         </testcase>
+      <testcase name="Test Cases/UC01_testing/UI03" time="13.226" classname="Test Cases/UC01_testing/UI03" status="PASSED">
+         </testcase>
+      </testsuite>
+</testsuites>

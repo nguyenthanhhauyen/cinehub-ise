@@ -1,5 +1,7 @@
 # CineHub UC02 Katalon tests
 
+> Historical six-script/custom-keyword project. For the current 11-case Studio recorded UC01/UC02 suite (SCRUM-176), use [the separate recorded project](../katalon-recorded/README.md). Its setup and evidence are documented separately.
+
 CH-106 / SCRUM-124. Reviewer: Dương Thị Bích Diệp.
 
 This Katalon Studio WebUI project tests the immutable application **build-1** tag,

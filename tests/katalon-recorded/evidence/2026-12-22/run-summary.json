@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-22",
+  "project": "Cine_Hub_Katalon.prj",
+  "UC01": "3/3 Passed",
+  "UC02": "8/8 Passed",
+  "recordedApplicationBaseline": "build-2.1 / 2061411616d790cfce2f532eedbf4e2f39c98904",
+  "qualification": "Original local Studio execution, before repository input adapters and finally-close cleanup. No new run of the shared project is claimed. Reproduce with the approved local credentials and record the serving application checkout/startup. Separate from 211 master cases.",
+  "cases": [
+    {
+      "case": "Test Cases/UC01_testing/UI01",
+      "seconds": "21.556",
+      "result": "Passed",
+      "report": "20261222_163314"
+    },
+    {
+      "case": "Test Cases/UC01_testing/UI02",
+      "seconds": "13.335",
+      "result": "Passed",
+      "report": "20261222_163314"
+    },
+    {
+      "case": "Test Cases/UC01_testing/UI03",
+      "seconds": "13.226",
+      "result": "Passed",
+      "report": "20261222_163314"
+    },
+    {
+      "case": "Test Cases/UC02_testing/UI01-Adm",
+      "seconds": "13.393",
+      "result": "Passed",
+      "report": "20261222_163418"
+    },
+    {
+      "case": "Test Cases/UC02_testing/UI01-Cus",
+      "seconds": "11.807",
+      "result": "Passed",
+      "report": "20261222_163418"
+    },
+    {
+      "case": "Test Cases/UC02_testing/UI01-Dis",
+      "seconds": "11.297",
+      "result": "Passed",
+      "report": "20261222_163418"
+    },
+    {
+      "case": "Test Cases/UC02_testing/UI02- WrongMail",
+      "seconds": "13.079",
+      "result": "Passed",
+      "report": "20261222_163418"
+    },
+    {
+      "case": "Test Cases/UC02_testing/UI02-WrongPass",
+      "seconds": "12.572",
+      "result": "Passed",
+      "report": "20261222_163418"
+    },
+    {
+      "case": "Test Cases/UC02_testing/UI03_NoMail",
+      "seconds": "11.783",
+      "result": "Passed",
+      "report": "20261222_163418"
+    },
+    {
+      "case": "Test Cases/UC02_testing/UI03_Nopass",
+      "seconds": "12.315",
+      "result": "Passed",
+      "report": "20261222_163418"
+    },
+    {
+      "case": "Test Cases/UC02_testing/UI03_NoPassNoMail",
+      "seconds": "12.207",
+      "result": "Passed",
+      "report": "20261222_163418"
+    }
+  ]
+}

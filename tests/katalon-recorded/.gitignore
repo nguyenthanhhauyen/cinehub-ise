@@ -1,0 +1,9 @@
+Reports/
+Libs/
+bin/
+.classpath
+.project
+.settings/
+settings/
+*.log
+Profiles/*local*.glbl

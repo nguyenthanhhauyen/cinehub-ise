@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<WebElementEntity>
+   <description />
+   <name>Input_HoVaTen</name>
+   <tag />
+   <elementGuidId>a2a6016c-22ee-43ca-a246-057040027dfe</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//label[normalize-space(.)='Họ và tên']/following-sibling::input</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorCollection>
+      <entry>
+         <key>SMART_LOCATOR</key>
+         <value>internal:label="Họ và tên"i</value>
+      </entry>
+   </smartLocatorCollection>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>input</value>
+      <webElementGuid>99733da9-6c2a-4577-9966-af5ba74ef6a5</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>id</name>
+      <type>Main</type>
+      <value>_r_0_</value>
+      <webElementGuid>d9a98c2f-05ea-45a3-9817-4683e01b9786</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>autocomplete</name>
+      <type>Main</type>
+      <value>name</value>
+      <webElementGuid>7fd642f6-cb65-4267-b180-6263a2b480bb</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>id("_r_0_")</value>
+      <webElementGuid>0f66c21d-aeee-4775-bbe3-19237ab1e002</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:attributes</name>
+      <type>Main</type>
+      <value>//input[@id='_r_0_']</value>
+      <webElementGuid>17b0ab63-9f88-4b04-b54d-7c423a9a8065</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:idRelative</name>
+      <type>Main</type>
+      <value>//main[@id='main-content']/section/form/div/input</value>
+      <webElementGuid>876e781a-47b4-410d-b8b2-5274491f14b2</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:position</name>
+      <type>Main</type>
+      <value>//input</value>
+      <webElementGuid>91e7689f-4a89-4996-b07c-3d2bbc705d06</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//input[@id = '_r_0_']</value>
+      <webElementGuid>42f3b697-01d2-42e7-a6fd-3d54a6cdc3ba</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>

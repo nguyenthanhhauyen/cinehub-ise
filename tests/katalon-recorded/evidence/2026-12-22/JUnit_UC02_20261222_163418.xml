@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="UC02" time="98.721" tests="8" passed="8" failures="0" errors="0" incompleted="0" skipped="0">
+   <testsuite name="UC02" tests="8" passed="8" failures="0" errors="0" incompleted="0" skipped="0" time="98.721" timestamp="2026-12-22T09:34:24.195Z" id="Test Suites/new_test_suit/UC02" status="PASSED">
+      <testcase name="Test Cases/UC02_testing/UI01-Adm" time="13.393" classname="Test Cases/UC02_testing/UI01-Adm" status="PASSED">
+         </testcase>
+      <testcase name="Test Cases/UC02_testing/UI01-Cus" time="11.807" classname="Test Cases/UC02_testing/UI01-Cus" status="PASSED">
+         </testcase>
+      <testcase name="Test Cases/UC02_testing/UI01-Dis" time="11.297" classname="Test Cases/UC02_testing/UI01-Dis" status="PASSED">
+         </testcase>
+      <testcase name="Test Cases/UC02_testing/UI02- WrongMail" time="13.079" classname="Test Cases/UC02_testing/UI02- WrongMail" status="PASSED">
+         </testcase>
+      <testcase name="Test Cases/UC02_testing/UI02-WrongPass" time="12.572" classname="Test Cases/UC02_testing/UI02-WrongPass" status="PASSED">
+         </testcase>
+      <testcase name="Test Cases/UC02_testing/UI03_NoMail" time="11.783" classname="Test Cases/UC02_testing/UI03_NoMail" status="PASSED">
+         </testcase>
+      <testcase name="Test Cases/UC02_testing/UI03_Nopass" time="12.315" classname="Test Cases/UC02_testing/UI03_Nopass" status="PASSED">
+         </testcase>
+      <testcase name="Test Cases/UC02_testing/UI03_NoPassNoMail" time="12.207" classname="Test Cases/UC02_testing/UI03_NoPassNoMail" status="PASSED">
+         </testcase>
+      </testsuite>
+</testsuites>
